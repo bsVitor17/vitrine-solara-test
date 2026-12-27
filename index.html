@@ -1,0 +1,223 @@
+  <script>
+    const CONFIG = {
+      nomeLoja: "Solara Moda Feminina",
+      whatsapp: "5586999999999",
+      mensagemGeral: "Olá! Vim pela vitrine do Instagram e gostaria de consultar as peças disponíveis."
+    };
+
+    const PRODUTOS = [
+      {
+        id: 1,
+        nome: "Vestido Midi Linho Terracota",
+        categoria: "vestidos",
+        preco: "R$ 189,90",
+        parcela: "ou 3x de R$ 63,30",
+        tag: "Mais vendido",
+        img: "https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: 2,
+        nome: "Conjunto Alfaiataria Areia",
+        categoria: "conjuntos",
+        preco: "R$ 229,90",
+        parcela: "ou 3x de R$ 76,63",
+        tag: "Novo",
+        img: "https://images.unsplash.com/photo-1581044777550-4cfa60707c03?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: 3,
+        nome: "Blazer Leve Off-White",
+        categoria: "alfaiataria",
+        preco: "R$ 249,90",
+        parcela: "ou 3x de R$ 83,30",
+        tag: "Premium",
+        img: "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: 4,
+        nome: "Vestido Fluido Floral",
+        categoria: "vestidos",
+        preco: "R$ 169,90",
+        parcela: "ou 3x de R$ 56,63",
+        tag: "Destaque",
+        img: "https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=700&q=80"
+      }
+    ];
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const isModoLojista = urlParams.get("modo") === "lojista";
+    if (isModoLojista) {
+      document.body.classList.add("modo-lojista");
+    }
+
+    let categoriaAtiva = "todos";
+    let highlightTimer = null;
+
+    function gerarLinkWhatsApp(mensagem) {
+      return "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(mensagem);
+    }
+
+    function gerarLinkStory(produtoId) {
+      return window.location.origin + window.location.pathname + "#produto-" + produtoId;
+    }
+
+    function rastrearCliqueWpp(origem) {
+      if (typeof fbq === "function") fbq("track", "Contact", { content_name: origem });
+      if (typeof ttq === "object" && ttq.track) ttq.track("Contact", { description: origem });
+    }
+
+    ["headerWppBtn", "heroWppBtn", "footerWppBtn", "mobileWppBtn"].forEach(function (id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.href = gerarLinkWhatsApp(CONFIG.mensagemGeral);
+      el.target = "_blank";
+      el.rel = "noopener";
+      el.addEventListener("click", function () { rastrearCliqueWpp(id); });
+    });
+
+    const storyDemoPills = document.getElementById("storyDemoPills");
+    function renderStoryPills() {
+      if (!isModoLojista || !storyDemoPills) return;
+      const hashAtual = window.location.hash;
+      storyDemoPills.innerHTML = PRODUTOS.map(function (p) {
+        const anchor = "#produto-" + p.id;
+        const activeClass = hashAtual === anchor ? "active" : "";
+        const curto = p.nome.split(" ").slice(0, 3).join(" ");
+        return '<a class="story-pill ' + activeClass + '" href="' + anchor + '" data-story-id="' + p.id + '"><span class="story-pill-dot"></span>Story -> ' + curto + " (" + anchor + ")</a>";
+      }).join("");
+    }
+
+    const grid = document.getElementById("productGrid");
+    function renderProdutos(categoria) {
+      if (categoria) categoriaAtiva = categoria;
+      const filtrados = categoriaAtiva === "todos"
+        ? PRODUTOS
+        : PRODUTOS.filter(function (p) { return p.categoria === categoriaAtiva; });
+
+      grid.innerHTML = filtrados.map(function (p) {
+        const msg = "Olá! Vi o *" + p.nome + "* (" + p.preco + ") na vitrine da " + CONFIG.nomeLoja + " e gostaria de saber quais tamanhos e cores estão disponíveis.";
+        const link = gerarLinkWhatsApp(msg);
+        const linkStory = gerarLinkStory(p.id);
+        const tagHtml = p.tag ? '<span class="tag">' + p.tag + "</span>" : "";
+        return (
+          '<article class="card" id="produto-' + p.id + '">' +
+            '<div class="card-img">' +
+              tagHtml +
+              '<a class="story-badge-card demo-only" href="#produto-' + p.id + '" title="Link direto para o Story">Story #' + p.id + "</a>" +
+              '<img src="' + p.img + '" alt="' + p.nome + '" loading="lazy" />' +
+            "</div>" +
+            '<div class="card-body">' +
+              '<h3 class="card-title">' + p.nome + "</h3>" +
+              '<div class="price-row"><span class="price">' + p.preco + '</span><span class="installment">' + p.parcela + "</span></div>" +
+              '<div class="card-actions">' +
+                '<a class="card-btn" href="' + link + '" target="_blank" rel="noopener" onclick="rastrearCliqueWpp(\'' + p.nome.replace(/'/g, "\\'") + "')\">Consultar disponibilidade</a>" +
+                '<button type="button" class="copy-story-btn demo-only" data-copy-story="' + linkStory + '" onclick="copiarLinkStory(this)">Copiar link do Story</button>' +
+              "</div>" +
+            "</div>" +
+          "</article>"
+        );
+      }).join("");
+    }
+
+    function copiarLinkStory(btn) {
+      const url = btn.getAttribute("data-copy-story");
+      const textoOriginal = btn.textContent;
+      const concluirCopia = function () {
+        btn.textContent = "Link copiado!";
+        btn.classList.add("copied");
+        setTimeout(function () {
+          btn.textContent = textoOriginal;
+          btn.classList.remove("copied");
+        }, 1800);
+      };
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(concluirCopia).catch(function () { fallbackCopia(url, concluirCopia); });
+      } else {
+        fallbackCopia(url, concluirCopia);
+      }
+    }
+
+    function fallbackCopia(texto, cb) {
+      const temp = document.createElement("textarea");
+      temp.value = texto;
+      temp.setAttribute("readonly", "");
+      temp.style.position = "absolute";
+      temp.style.left = "-9999px";
+      document.body.appendChild(temp);
+      temp.select();
+      try { document.execCommand("copy"); } catch (_) {}
+      document.body.removeChild(temp);
+      cb();
+    }
+
+    document.getElementById("filters").addEventListener("click", function (e) {
+      const btn = e.target.closest(".chip");
+      if (!btn) return;
+      document.querySelectorAll(".chip").forEach(function (c) { c.classList.remove("active"); });
+      btn.classList.add("active");
+      renderProdutos(btn.dataset.cat);
+      focarProdutoDaUrl(false);
+    });
+
+    function focarProdutoDaUrl(deveRolar) {
+      const hash = window.location.hash;
+      const banner = document.getElementById("storyBanner");
+      const bannerText = document.getElementById("storyBannerText");
+
+      document.querySelectorAll(".card.story-focused").forEach(function (c) { c.classList.remove("story-focused"); });
+      renderStoryPills();
+
+      if (!hash || hash.indexOf("#produto-") !== 0) {
+        banner.classList.remove("show");
+        return;
+      }
+
+      const idNum = Number(hash.replace("#produto-", ""));
+      const produto = PRODUTOS.find(function (p) { return p.id === idNum; });
+      let card = document.querySelector(hash);
+
+      if (!card && produto && categoriaAtiva !== "todos") {
+        categoriaAtiva = "todos";
+        document.querySelectorAll(".chip").forEach(function (c) {
+          c.classList.toggle("active", c.dataset.cat === "todos");
+        });
+        renderProdutos("todos");
+        card = document.querySelector(hash);
+      }
+
+      if (!card) {
+        banner.classList.remove("show");
+        return;
+      }
+
+      if (produto) {
+        bannerText.innerHTML = "Peça em destaque do Story: <strong>" + produto.nome + "</strong>.";
+        banner.classList.add("show");
+      }
+
+      clearTimeout(highlightTimer);
+      card.classList.add("story-focused");
+
+      if (deveRolar) {
+        setTimeout(function () {
+          card.scrollIntoView({ behavior: "smooth", block: "center" });
+        }, 120);
+      }
+
+      highlightTimer = setTimeout(function () {
+        card.classList.remove("story-focused");
+      }, 3200);
+    }
+
+    document.getElementById("clearStoryFocus").addEventListener("click", function (e) {
+      e.preventDefault();
+      history.replaceState(null, "", window.location.pathname + window.location.search);
+      focarProdutoDaUrl(false);
+    });
+
+    window.addEventListener("hashchange", function () { focarProdutoDaUrl(true); });
+
+    renderProdutos("todos");
+    focarProdutoDaUrl(Boolean(window.location.hash));
+  </script>
