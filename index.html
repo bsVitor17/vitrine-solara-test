@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Solara Moda Feminina | Vitrine Digital em Teresina</title>
+  <meta name="description" content="Moda feminina leve e elegante em Teresina. Veja nossa vitrine e consulte a disponibilidade direto pelo WhatsApp." />
+  <link rel="icon" href="data:," />
+
+  <!-- Espaço pronto para Pixel da Meta / TikTok / Google Analytics -->
+  <!-- <script> /* Cole aqui o Pixel fornecido pelo cliente ou gestor de tráfego */ </script> -->
+
+  <!-- Fontes leves e elegantes -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ======================================================
+       VARIÁVEIS DA MARCA (Altere aqui para cada novo cliente)
+       ====================================================== */
+    :root {
+      --bg: #faf7f4;
+      --surface: #ffffff;
+      --text: #1f1b18;
+      --muted: #6c625b;
+      --accent: #b86b52;        /* Terracota suave */
+      --accent-dark: #94523d;
+      --wpp: #1f9d55;           /* Verde WhatsApp */
+      --border: #ebe3dc;
+      --radius: 16px;
+      --shadow: 0 10px 30px rgba(31, 27, 24, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 84px; /* espaço para barra fixa no mobile */
+    }
+
+    img { display: block; width: 100%; object-fit: cover; }
+    a { text-decoration: none; color: inherit; }
+
+    /* Oculta recursos de lojista para clientes finais */
+    .demo-only { display: none !important; }
+    body.modo-lojista .demo-only { display: block !important; }
+    body.modo-lojista .copy-story-btn.demo-only,
+    body.modo-lojista .story-badge-card.demo-only { display: inline-flex !important; }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+
+    /* Faixa superior */
+    .topbar {
+      background: var(--text);
+      color: #fff;
+      font-size: 0.78rem;
+      text-align: center;
+      padding: 8px 12px;
+      letter-spacing: 0.02em;
+    }
+
+    /* Aviso discreto quando o modo lojista está ativo */
+    .merchant-bar {
+      background: #f6ebe5;
+      border-bottom: 1px solid #e3c8b9;
+      color: var(--accent-dark);
+      font-size: 0.8rem;
+      text-align: center;
+      padding: 8px 12px;
+      font-weight: 600;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(250, 247, 244, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+    .brand {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.65rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+    .brand span { color: var(--accent); }
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--text);
+      color: #fff;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 10px 16px;
+      border-radius: 999px;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .nav-cta:hover { background: var(--accent); transform: translateY(-1px); }
+
+    /* Hero */
+    .hero {
+      padding: 28px 0 40px;
+      display: grid;
+      gap: 28px;
+      align-items: center;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: #f0e4dc;
+      color: var(--accent-dark);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .hero h
