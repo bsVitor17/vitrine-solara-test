@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Solara Moda Feminina | Vitrine Digital em Teresina</title>
+  <meta name="description" content="Moda feminina leve e elegante em Teresina. Veja nossa vitrine e consulte pelo WhatsApp." />
+  <link rel="icon" href="data:," />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #faf7f4;
+      --surface: #ffffff;
+      --text: #1f1b18;
+      --muted: #6c625b;
+      --accent: #b86b52;
+      --accent-dark: #94523d;
+      --wpp: #1f9d55;
+      --border: #ebe3dc;
+      --radius: 16px;
+      --shadow: 0 10px 30px rgba(31, 27, 24, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 84px;
+    }
+
+    img { display: block; width: 100%; object-fit: cover; }
+    a { text-decoration: none; color: inherit; }
+
+    .demo-only { display: none !important; }
+    body.modo-lojista .demo-only { display: block !important; }
+    body.modo-lojista .copy-story-btn.demo-only,
+    body.modo-lojista .story-badge-card.demo-only { display: inline-flex !important; }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+
+    .topbar {
+      background: var(--text);
+      color: #fff;
+      font-size: 0.78rem;
+      text-align: center;
+      padding: 8px 12px;
+      letter-spacing: 0.02em;
+    }
+
+    .merchant-bar {
+      background: #f6ebe5;
+      border-bottom: 1px solid #e3c8b9;
+      color: var(--accent-dark);
+      font-size: 0.8rem;
+      text-align: center;
+      padding: 8px 12px;
+      font-weight: 600;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(250, 247, 244, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+
+    .brand {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.65rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .brand span { color: var(--accent); }
+
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--text);
+      color: #fff;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 10px 16px;
+      border-radius: 999px;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .nav-cta:hover { background: var(--accent); transform: translateY(-1px); }
+
+    .hero {
+      padding: 28px 0 40px;
+      display: grid;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: #f0e4dc;
+      color: var(--accent-dark);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .hero h1 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(2.25rem, 6vw, 3.8rem);
+      line-height: 1.05;
+      margin-bottom: 14px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1rem;
+      max-width: 48ch;
+      margin-bottom: 24px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 14px 22px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(184, 107, 82, 0.25);
+    }
+
+    .btn-primary:hover { background: var(--accent-dark); }
+
+    .btn-outline {
+      background: transparent;
+      border-color: var(--border);
+      color: var(--text);
+    }
+
+    .btn-outline:hover { border-color: var(--text); }
+
+    .hero-media {
+      position: relative;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      aspect-ratio: 4 / 5;
+      max-height: 520px;
+    }
+
+    .hero-media img { height: 100%; }
+
+    .hero-float {
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      bottom: 16px;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      padding: 14px 16px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.85rem;
+    }
+
+    .hero-float strong { display: block; font-size: 0.95rem; }
+
+    .trust {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin: 12px 0 32px;
+    }
+
+    .trust-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      font-size: 0.82rem;
+    }
+
+    .trust-card strong { display: block; font-size: 0.9rem; margin-bottom: 2px; }
+    .trust-card span { color: var(--muted); }
+
+    .story-demo {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 18px;
+      margin-bottom: 36px;
+      box-shadow: 0 6px 20px rgba(31, 27, 24, 0.04);
+    }
+
+    .story-demo-top { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+
+    .story-demo-badge {
+      display: inline-flex;
+      align-self: flex-start;
+      background: #f6ebe5;
+      color: var(--accent-dark);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .story-demo h3 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.55rem;
+      line-height: 1.15;
+    }
+
+    .story-demo p { font-size: 0.86rem; color: var(--muted); max-width: 68ch; }
+
+    .story-pills { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 4px; }
+
+    .story-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.83rem;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .story-pill:hover,
+    .story-pill.active {
+      border-color: var(--accent);
+      background: #f9efe9;
+      color: var(--accent-dark);
+    }
+
+    .story-pill-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .story-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: #f6ebe5;
+      border: 1px solid #e3c8b9;
+      color: var(--text);
+      border-radius: 14px;
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      font-size: 0.86rem;
+    }
+
+    .story-banner.show { display: flex; flex-wrap: wrap; }
+    .story-banner a { color: var(--accent-dark); font-weight: 700; text-decoration: underline; }
+
+    .section-head {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .section-head h2 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(1.9rem, 4vw, 2.6rem);
+      line-height: 1.1;
+    }
+
+    .section-note { font-size: 0.85rem; color: var(--muted); margin-top: 4px; }
+
+    .filters { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; }
+
+    .chip {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .chip.active { background: var(--text); color: #fff; border-color: var(--text); }
+
+    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 4px 16px rgba(31, 27, 24, 0.04);
+      scroll-margin-top: 86px;
+      transition: outline 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+    }
+
+    .card.story-focused {
+      outline: 3px solid var(--accent);
+      outline-offset: 3px;
+      box-shadow: 0 14px 32px rgba(184, 107, 82, 0.22);
+      transform: translateY(-2px);
+    }
+
+    .card-img { position: relative; aspect-ratio: 3 / 4; background: #efe8e1; }
+    .card-img img { height: 100%; }
+
+    .tag {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(31, 27, 24, 0.85);
+      color: #fff;
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 999px;
+    }
+
+    .story-badge-card {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: rgba(255, 255, 255, 0.94);
+      color: var(--accent-dark);
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 999px;
+      border: 1px solid #e3c8b9;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .card-body { padding: 12px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+    .card-title { font-size: 0.92rem; font-weight: 600; line-height: 1.3; }
+    .price-row { margin-top: auto; padding-top: 6px; display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+    .price { font-weight: 700; font-size: 1rem; color: var(--text); }
+    .installment { font-size: 0.75rem; color: var(--muted); }
+    .card-actions { margin-top: 8px; display: flex; flex-direction: column; gap: 6px; }
+
+    .card-btn {
+      width: 100%;
+      background: var(--wpp);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .card-btn:hover { filter: brightness(0.95); }
+
+    .copy-story-btn {
+      width: 100%;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .copy-story-btn:hover { border-color: var(--accent); background: #f9efe9; }
+    .copy-story-btn.copied { border-color: var(--wpp); color: var(--wpp); background: #eefaf3; }
+
+    .reviews { margin: 56px 0; display: grid; gap: 14px; }
+
+    .review-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+    }
+
+    .stars { color: #d49a3a; font-size: 0.95rem; margin-bottom: 8px; }
+    .review-card p { font-size: 0.9rem; color: var(--text); margin-bottom: 10px; }
+    .review-card small { color: var(--muted); font-weight: 600; }
+
+    .final-cta {
+      background: var(--text);
+      color: #fff;
+      border-radius: 24px;
+      padding: 36px 24px;
+      text-align: center;
+      margin-bottom: 36px;
+    }
+
+    .final-cta h2 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(1.9rem, 5vw, 2.8rem);
+      margin-bottom: 10px;
+    }
+
+    .final-cta p {
+      color: #d9d0c8;
+      max-width: 46ch;
+      margin: 0 auto 22px;
+      font-size: 0.95rem;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--muted);
+      padding: 16px 0 24px;
+      border-top: 1px solid var(--border);
+    }
+
+    .mobile-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      z-index: 50;
+    }
+
+    .mobile-bar small { display: block; color: var(--muted); font-size: 0.72rem; }
+    .mobile-bar strong { font-size: 0.9rem; }
+    .mobile-bar .btn { padding: 11px 18px; font-size: 0.85rem; background: var(--wpp); color: #fff; }
+
+    @media (min-width: 768px) {
+      body { padding-bottom: 0; }
+      .hero { grid-template-columns: 1.05fr 0.95fr; padding: 48px 0 56px; }
+      .trust { grid-template-columns: repeat(4, 1fr); }
+      .section-head { flex-direction: row; align-items: flex-end; justify-content: space-between; }
+      .grid { grid-template-columns: repeat(4, 1fr); gap: 18px; }
+      .reviews { grid-template-columns: repeat(3, 1fr); }
+      .mobile-bar { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="topbar">
+    Entrega expressa em Teresina (Zona Leste, Centro, Sul, Norte e Sudeste) • Retire na loja ou receba hoje
+  </div>
+
+  <div class="merchant-bar demo-only">
+    Modo Lojista ativo — os botões “Copiar link do Story” ficam ocultos para as clientes finais.
+  </div>
+
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand">Solara<span>.</span></a>
+      <a href="#" class="nav-cta" id="headerWppBtn">Falar no WhatsApp</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <span class="hero-badge">Nova Coleção • Teresina, PI</span>
+        <h1>Peças leves e elegantes para valorizar você em qualquer ocasião.</h1>
+        <p>
+          Tecidos frescos pensados para o nosso clima e atendimento rápido.
+          Escolha seu look na vitrine abaixo e consulte direto no WhatsApp.
+        </p>
+        <div class="hero-actions">
+          <a href="#colecao" class="btn btn-primary">Ver vitrine completa</a>
+          <a href="#" class="btn btn-outline" id="heroWppBtn">Atendimento rápido</a>
+        </div>
+      </div>
+
+      <div class="hero-media">
+        <img
+          src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=900&q=80"
+          alt="Modelo vestindo conjunto feminino de verão"
+        />
+        <div class="hero-float">
+          <div>
+            <strong>Drop de Verão 2027</strong>
+            <span>Consulte no chat</span>
+          </div>
+          <a href="#colecao" style="color: var(--accent); font-weight: 700;">Ver agora →</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="trust" aria-label="Diferenciais da loja">
+      <div class="trust-card"><strong>Motoboy em Teresina</strong><span>Receba no mesmo dia</span></div>
+      <div class="trust-card"><strong>Até 3x sem juros</strong><span>Ou 5% OFF no Pix</span></div>
+      <div class="trust-card"><strong>Troca fácil</strong><span>Em até 7 dias corridos</span></div>
+      <div class="trust-card"><strong>Atendimento humano</strong><span>Ajudamos com as medidas</span></div>
+    </section>
+
+    <section class="story-demo demo-only" aria-label="Simulador de link nos Stories">
+      <div class="story-demo-top">
+        <span class="story-demo-badge">Painel da Lojista • Link nos Stories</span>
+        <h3>Simule o clique de um Story direto para a peça</h3>
+        <p>
+          Toque em uma opção abaixo para testar a rolagem direta ou use o botão
+          <strong>“Copiar link do Story”</strong> nos cards.
+        </p>
+      </div>
+      <div class="story-pills" id="storyDemoPills"></div>
+    </section>
+
+    <div class="story-banner" id="storyBanner" role="status" aria-live="polite">
+      <span id="storyBannerText">Você abriu esta peça direto pelo link do Story.</span>
+      <a href="#colecao" id="clearStoryFocus">Ver vitrine completa</a>
+    </div>
+
+    <section id="colecao">
+      <div class="section-head">
+        <div>
+          <h2>Mais desejados da semana</h2>
+          <p class="section-note">Consulte detalhes e atendimento direto no WhatsApp.</p>
+        </div>
+        <div class="filters" id="filters" role="tablist" aria-label="Filtrar categoria">
+          <button class="chip active" data-cat="todos">Todos</button>
+          <button class="chip" data-cat="vestidos">Vestidos</button>
+          <button class="chip" data-cat="conjuntos">Conjuntos</button>
+          <button class="chip" data-cat="alfaiataria">Alfaiataria</button>
+        </div>
+      </div>
+
+      <div class="grid" id="productGrid"></div>
+    </section>
+
+    <section class="reviews" aria-label="Avaliações de clientes">
+      <article class="review-card">
+        <div class="stars">★★★★★</div>
+        <p>“Vi o vestido no Story, cliquei no link e já chamei no WhatsApp sabendo o preço. Chegou aqui no Jockey no mesmo dia!”</p>
+        <small>— Camila R., Teresina</small>
+      </article>
+      <article class="review-card">
+        <div class="stars">★★★★★</div>
+        <p>“Adorei poder olhar a vitrine antes de mandar mensagem. Facilitou muito para escolher o look sem ficar esperando resposta.”</p>
+        <small>— Fernanda M., Centro</small>
+      </article>
+      <article class="review-card">
+        <div class="stars">★★★★★</div>
+        <p>“O conjunto de linho é simplesmente maravilhoso. Já comprei duas cores e recomendo demais para quem quer elegância no dia a dia.”</p>
+        <small>— Beatriz S., Dirceu</small>
+      </article>
+    </section>
+
+    <section class="final-cta">
+      <h2>Ficou em dúvida no tamanho ou na cor?</h2>
+      <p>Nossa equipe envia fotos reais no corpo, tabela de medidas e atende na hora.</p>
+      <a href="#" class="btn btn-primary" id="footerWppBtn">Chamar consultora no WhatsApp</a>
+    </section>
+  </main>
+
+  <footer class="container">
+    <p><strong>Solara Moda Feminina</strong> • Teresina, Piauí • @solaramoda.the</p>
+    <p style="margin-top: 4px;">Segunda a Sábado, das 9h às 19h • Página demonstrativa para portfólio</p>
+  </footer>
+
+  <div class="mobile-bar">
+    <div>
+      <small>Atendimento online</small>
+      <strong>Consulte no WhatsApp</strong>
+    </div>
+    <a href="#" class="btn" id="mobileWppBtn">Chamar agora</a>
+  </div>
+
+  <script>
+    const CONFIG = {
+      nomeLoja: "Solara Moda Feminina",
+      whatsapp: "5586999999999",
+      mensagemGeral: "Olá! Vim pela vitrine do Instagram e gostaria de consultar as peças."
+    };
+
+    const PRODUTOS = [
+      {
+        id: 1,
+        nome: "Vestido Midi Linho Terracota",
+        categoria: "vestidos",
+        preco: "R$ 189,90",
+        parcela: "ou 3x de R$ 63,30",
+        tag: "Mais vendido",
+        img: "https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: 2,
+        nome: "Conjunto Alfaiataria Areia",
+        categoria: "conjuntos",
+        preco: "R$ 229,90",
+        parcela: "ou 3x de R$ 76,63",
+        tag: "Novo",
+        img: "https://images.unsplash.com/photo-1581044777550-4cfa60707c03?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: 3,
+        nome: "Blazer Leve Off-White",
+        categoria: "alfaiataria",
+        preco: "R$ 249,90",
+        parcela: "ou 3x de R$ 83,30",
+        tag: "Premium",
+        img: "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: 4,
+        nome: "Vestido Fluido Floral",
+        categoria: "vestidos",
+        preco: "R$ 169,90",
+        parcela: "ou 3x de R$ 56,63",
+        tag: "Destaque",
+        img: "https://images.unsplash.com/photo-1496747611176-843222e1e57c?auto=format&fit=crop&w=700&q=80"
+      }
+    ];
+
+    let categoriaAtiva = "todos";
+    let highlightTimer = null;
+    let isModoLojista = false;
+
+    function gerarLinkWhatsApp(mensagem) {
+      return "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(mensagem);
+    }
+
+    function gerarLinkStory(produtoId) {
+      return window.location.origin + window.location.pathname + "#produto-" + produtoId;
+    }
+
+    function rastrearCliqueWpp(origem) {
+      if (typeof fbq === "function") fbq("track", "Contact", { content_name: origem });
+      if (typeof ttq === "object" && ttq && typeof ttq.track === "function") {
+        ttq.track("Contact", { description: origem });
+      }
+    }
+
+    function copiarLinkStory(btn) {
+      if (!btn) return;
+      const url = btn.getAttribute("data-copy-story");
+      const textoOriginal = btn.textContent;
+      const concluirCopia = function () {
+        btn.textContent = "Link copiado!";
+        btn.classList.add("copied");
+        setTimeout(function () {
+          btn.textContent = textoOriginal;
+          btn.classList.remove("copied");
+        }, 1800);
+      };
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(concluirCopia).catch(function () {
+          fallbackCopia(url, concluirCopia);
+        });
+      } else {
+        fallbackCopia(url, concluirCopia);
+      }
+    }
+
+    function fallbackCopia(texto, cb) {
+      const temp = document.createElement("textarea");
+      temp.value = texto;
+      temp.setAttribute("readonly", "");
+      temp.style.position = "absolute";
+      temp.style.left = "-9999px";
+      document.body.appendChild(temp);
+      temp.select();
+      try { document.execCommand("copy"); } catch (_) {}
+      document.body.removeChild(temp);
+      cb();
+    }
+
+    function renderStoryPills() {
+      const storyDemoPills = document.getElementById("storyDemoPills");
+      if (!isModoLojista || !storyDemoPills) return;
+      const hashAtual = window.location.hash;
+      storyDemoPills.innerHTML = PRODUTOS.map(function (p) {
+        const anchor = "#produto-" + p.id;
+        const activeClass = hashAtual === anchor ? "active" : "";
+        const curto = p.nome.split(" ").slice(0, 3).join(" ");
+        return '<a class="story-pill ' + activeClass + '" href="' + anchor + '" data-story-id="' + p.id + '"><span class="story-pill-dot"></span>Story → ' + curto + " (" + anchor + ")</a>";
+      }).join("");
+    }
+
+    function renderProdutos(categoria) {
+      const grid = document.getElementById("productGrid");
+      if (!grid) return;
+      if (categoria) categoriaAtiva = categoria;
+
+      const filtrados = categoriaAtiva === "todos"
+        ? PRODUTOS
+        : PRODUTOS.filter(function (p) { return p.categoria === categoriaAtiva; });
+
+      grid.innerHTML = filtrados.map(function (p) {
+        const msg = "Olá! Vi o *" + p.nome + "* (" + p.preco + ") na vitrine da " + CONFIG.nomeLoja + " e gostaria de saber mais detalhes.";
+        const link = gerarLinkWhatsApp(msg);
+        const linkStory = gerarLinkStory(p.id);
+        const tagHtml = p.tag ? '<span class="tag">' + p.tag + "</span>" : "";
+        const nomeEscapado = p.nome.replace(/'/g, "\\'");
+        return (
+          '<article class="card" id="produto-' + p.id + '">' +
+            '<div class="card-img">' +
+              tagHtml +
+              '<a class="story-badge-card demo-only" href="#produto-' + p.id + '" title="Link direto para o Story">Story #' + p.id + "</a>" +
+              '<img src="' + p.img + '" alt="' + p.nome + '" loading="lazy" />' +
+            "</div>" +
+            '<div class="card-body">' +
+              '<h3 class="card-title">' + p.nome + "</h3>" +
+              '<div class="price-row"><span class="price">' + p.preco + '</span><span class="installment">' + p.parcela + "</span></div>" +
+              '<div class="card-actions">' +
+                '<a class="card-btn" href="' + link + '" target="_blank" rel="noopener" onclick="rastrearCliqueWpp(\'' + nomeEscapado + '\')">Consultar no WhatsApp</a>' +
+                '<button type="button" class="copy-story-btn demo-only" data-copy-story="' + linkStory + '" onclick="copiarLinkStory(this)">Copiar link do Story</button>' +
+              "</div>" +
+            "</div>" +
+          "</article>"
+        );
+      }).join("");
+    }
+
+    function focarProdutoDaUrl(deveRolar) {
+      const hash = window.location.hash;
+      const banner = document.getElementById("storyBanner");
+      const bannerText = document.getElementById("storyBannerText");
+
+      document.querySelectorAll(".card.story-focused").forEach(function (c) {
+        c.classList.remove("story-focused");
+      });
+      renderStoryPills();
+
+      if (!hash || hash.indexOf("#produto-") !== 0) {
+        if (banner) banner.classList.remove("show");
+        return;
+      }
+
+      const idNum = Number(hash.replace("#produto-", ""));
+      const produto = PRODUTOS.find(function (p) { return p.id === idNum; });
+      let card = document.querySelector(hash);
+
+      if (!card && produto && categoriaAtiva !== "todos") {
+        categoriaAtiva = "todos";
+        document.querySelectorAll(".chip").forEach(function (c) {
+          c.classList.toggle("active", c.dataset.cat === "todos");
+        });
+        renderProdutos("todos");
+        card = document.querySelector(hash);
+      }
+
+      if (!card) {
+        if (banner) banner.classList.remove("show");
+        return;
+      }
+
+      if (produto && banner && bannerText) {
+        bannerText.innerHTML = "Peça em destaque do Story: <strong>" + produto.nome + "</strong>.";
+        banner.classList.add("show");
+      }
+
+      clearTimeout(highlightTimer);
+      card.classList.add("story-focused");
+
+      if (deveRolar) {
+        setTimeout(function () {
+          card.scrollIntoView({ behavior: "smooth", block: "center" });
+        }, 120);
+      }
+
+      highlightTimer = setTimeout(function () {
+        card.classList.remove("story-focused");
+      }, 3200);
+    }
+
+    function ligarEventoSeguro(id, evento, handler) {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener(evento, handler);
+    }
+
+    document.addEventListener("DOMContentLoaded", function () {
+      const urlParams = new URLSearchParams(window.location.search);
+      isModoLojista = urlParams.get("modo") === "lojista";
+      if (isModoLojista) {
+        document.body.classList.add("modo-lojista");
+      }
+
+      ["headerWppBtn", "heroWppBtn", "footerWppBtn", "mobileWppBtn"].forEach(function (id) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.href = gerarLinkWhatsApp(CONFIG.mensagemGeral);
+        el.target = "_blank";
+        el.rel = "noopener";
+        el.addEventListener("click", function () { rastrearCliqueWpp(id); });
+      });
+
+      ligarEventoSeguro("filters", "click", function (e) {
+        const btn = e.target && e.target.closest ? e.target.closest(".chip") : null;
+        if (!btn) return;
+        document.querySelectorAll(".chip").forEach(function (c) { c.classList.remove("active"); });
+        btn.classList.add("active");
+        renderProdutos(btn.dataset.cat);
+        focarProdutoDaUrl(false);
+      });
+
+      ligarEventoSeguro("clearStoryFocus", "click", function (e) {
+        e.preventDefault();
+        history.replaceState(null, "", window.location.pathname + window.location.search);
+        focarProdutoDaUrl(false);
+      });
+
+      window.addEventListener("hashchange", function () { focarProdutoDaUrl(true); });
+
+      renderProdutos("todos");
+      focarProdutoDaUrl(Boolean(window.location.hash));
+    });
+  </script>
+</body>
+</html>
